@@ -7,7 +7,7 @@ PHP 8.4+, Composer, Symfony CLI, MySQL, Git
 
 ## Installation
 ```bash
-git clone <url-du-depot>
+git clone https://github.com/Yrax/prettech
 cd prettech
 composer install
 symfony server:start

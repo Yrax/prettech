@@ -1,7 +1,25 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste du matériel{% endblock %}
+{% block title %}Matériel{% endblock %}
 
 {% block body %}
-    <h1>Bienvenue sur PrêtTech</h1>
+    <h1>Liste du matériel</h1>
+
+    <table class="table">
+        <thead>
+            <tr><th>Référence</th><th>Nom</th><th>État</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for materiel in materiels %}
+                <tr>
+                    <td>{{ materiel.reference }}</td>
+                    <td>{{ materiel.nom }}</td>
+                    <td>{{ include('materiel/_etat.html.twig', {etat: materiel.etat}) }}</td>
+                    <td><a href="{{ path('materiel_show', {id: materiel.id}) }}">Voir</a></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">Aucun matériel.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
 {% endblock %}
