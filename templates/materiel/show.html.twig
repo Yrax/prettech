@@ -8,7 +8,7 @@
 
     <ul class="my-3">
         <li>Référence : {{ materiel.reference }}</li>
-        <li>Catégorie : {{ materiel.categorie }}</li>
+        <li>Catégorie : {{ materiel.categorie.libelle }}</li>
         <li>Description : {{ materiel.description }}</li>
         <li>Date d'achat : {{ materiel.dateAchat|date('d/m/Y') }}</li>
         <li>Valeur : {{ materiel.valeur }} €</li>
