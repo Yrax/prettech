@@ -14,5 +14,11 @@
         <li>Valeur : {{ materiel.valeur }} €</li>
     </ul>
 
+    <a class="btn btn-secondary" href="{{ path('materiel_edit', {id: materiel.id}) }}">Modifier</a>
+    <form method="post" action="{{ path('materiel_delete', {id: materiel.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer ce matériel ?')">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ materiel.id) }}">
+        <button class="btn btn-danger">Supprimer</button>
+    </form>
+    <br>
     <a href="{{ path('materiel_index') }}">Retour à la liste</a>
 {% endblock %}

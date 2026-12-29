@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>Liste du matériel</h1>
+    <a class="btn btn-primary mb-3" href="{{ path('materiel_new') }}">Nouveau matériel</a>
     <p>
         {% for c in categories %}
             <span class="badge text-bg-secondary">{{ c.libelle }} : {{ c.total }}</span>
