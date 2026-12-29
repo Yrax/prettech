@@ -16,6 +16,16 @@ class CategorieRepository extends ServiceEntityRepository
         parent::__construct($registry, Categorie::class);
     }
 
+    public function countMateriels(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select('c.id, c.libelle, COUNT(m.id) AS total')
+            ->leftJoin('c.materiels', 'm')
+            ->groupBy('c.id, c.libelle')
+            ->orderBy('c.libelle')
+            ->getQuery()
+            ->getArrayResult();
+    }
 //    /**
 //     * @return Categorie[] Returns an array of Categorie objects
 //     */

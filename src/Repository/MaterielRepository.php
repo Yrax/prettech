@@ -16,6 +16,23 @@ class MaterielRepository extends ServiceEntityRepository
         parent::__construct($registry, Materiel::class);
     }
 
+    public function findByFilters(string $motCle, int $categorie, string $etat): array
+    {
+        $qb = $this->createQueryBuilder('m')->orderBy('m.nom');
+
+        if ($motCle !== '') {
+            $qb->andWhere('m.nom LIKE :motCle OR m.reference LIKE :motCle OR m.description LIKE :motCle')
+            ->setParameter('motCle', '%'.$motCle.'%');
+        }
+        if ($categorie > 0) {
+            $qb->andWhere('m.categorie = :categorie')->setParameter('categorie', $categorie);
+        }
+        if ($etat !== '') {
+            $qb->andWhere('m.etat = :etat')->setParameter('etat', $etat);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 //    /**
 //     * @return Materiel[] Returns an array of Materiel objects
 //     */

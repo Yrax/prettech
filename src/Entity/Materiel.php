@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use App\Repository\MaterielRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -56,4 +58,14 @@ class Materiel
     public function setEtat(string $etat): static { $this->etat = $etat; return $this; }
     public function getCategorie(): ?Categorie { return $this->categorie; }
     public function setCategorie(?Categorie $categorie): static { $this->categorie = $categorie; return $this; }
+
+    #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'materiel')]
+    private Collection $emprunts;
+
+    public function __construct()
+    {
+        $this->emprunts = new ArrayCollection();
+    }
+
+    public function getEmprunts(): Collection { return $this->emprunts; }
 }
